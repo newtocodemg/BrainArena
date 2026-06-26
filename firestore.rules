@@ -1,0 +1,91 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Master Gate: Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // --- Entity Validations ---
+
+    function isValidScore(data) {
+      return data.keys().hasAll(['userId', 'username', 'levelId', 'time', 'stars', 'mascot', 'timestamp'])
+        && data.keys().size() == 7
+        && data.userId == request.auth.uid
+        && data.username is string && data.username.size() >= 1 && data.username.size() <= 32
+        && data.levelId is int && data.levelId >= 1
+        && data.time is int && data.time > 0
+        && data.stars is int && data.stars >= 1 && data.stars <= 3
+        && data.mascot is string && data.mascot.size() <= 32
+        && data.timestamp == request.time;
+    }
+
+    function isValidStudentNote(data) {
+      return data.keys().hasAll(['teacherId', 'studentName', 'text', 'category', 'timestamp'])
+        && data.keys().size() == 5
+        && data.teacherId == request.auth.uid
+        && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 64
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 2000
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 32
+        && data.timestamp == request.time;
+    }
+
+    // --- Collections ---
+
+    match /scores/{scoreId} {
+      // Leaderboards are typically public
+      allow read: if true;
+      
+      // Users can only create their own scores
+      allow create: if isSignedIn() 
+        && isValidId(scoreId)
+        && isValidScore(incoming());
+        
+      // Scores are immutable for integrity (or we could allow update if better time, but create-only is safer for now)
+      allow update: if false;
+      
+      // Allow delete if owner (e.g. if they want to clear their history)
+      allow delete: if isOwner(existing().userId);
+    }
+
+    match /student_notes/{noteId} {
+      // Allow get and list only for the teacher who created them
+      allow get, list: if isSignedIn() && resource.data.teacherId == request.auth.uid;
+
+      // Allow create only for authenticated users who submit a valid student note pattern
+      allow create: if isSignedIn()
+        && isValidId(noteId)
+        && isValidStudentNote(incoming());
+
+      // Allow update of specific fields: text, category, timestamp
+      allow update: if isSignedIn()
+        && isValidId(noteId)
+        && isValidStudentNote(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['text', 'category', 'timestamp']);
+
+      // Allow deleting observations owned by the teacher
+      allow delete: if isSignedIn() && existing().teacherId == request.auth.uid;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "BrainArena",
+  "description": "BrainArena is a magical learning universe where children play, explore, and grow smarter every day. Features Core Journeys (Mathematics, language) and Advanced Growth Modules.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

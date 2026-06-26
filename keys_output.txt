@@ -1,0 +1,272 @@
+src/components/dashboards/ParentDashboard.tsx:147:                       <div key={i}>
+src/components/dashboards/ParentDashboard.tsx:208:                             {[2,3,4,5,6].map(a => <option key={a} value={a}>{a} years</option>)}
+src/components/dashboards/ParentDashboard.tsx:219:                             {['🦁','🐼','🦄','🦖','🐨','🦊','🧒','👶','⭐'].map(av => <option key={av} value={av}>{av}</option>)}
+src/components/dashboards/ParentDashboard.tsx:231:                            <option key={lvl} value={lvl}>{lvl}</option>
+src/components/dashboards/ParentDashboard.tsx:359:                        key={`milestone-${id}-${idx}`}
+src/components/dashboards/ParentDashboard.tsx:387:                                   <div key={skIdx} className="flex items-center gap-1.5 text-xs text-slate-600 font-bold">
+src/components/dashboards/ParentDashboard.tsx:421:                      key={`recent-${id}-${i}`} 
+src/components/dashboards/ParentDashboard.tsx:433:                                <Star key={`recent-star-${id}-${i}-${starIdx}`} className="w-3 h-3 text-brand-yellow fill-current" />
+src/components/dashboards/StudentDashboard.tsx:169:          key={spark.id}
+src/components/dashboards/StudentDashboard.tsx:466:                    key={`top-badge-${badge.id || i}-${i}`}
+src/components/dashboards/StudentDashboard.tsx:798:                      key={`sticker-${card.id || idx}-${idx}`}
+src/components/dashboards/StudentDashboard.tsx:916:                        key={`recent-badge-${badge.id || i}-${i}`}
+src/components/dashboards/StudentDashboard.tsx:1064:                            key={`vocal-cell-${idx}`}
+src/components/dashboards/StudentDashboard.tsx:1219:                      key={group.id}
+src/components/dashboards/StudentDashboard.tsx:1244:                              key={skill}
+src/components/dashboards/StudentDashboard.tsx:1287:                    key={activeSkill}
+src/components/levels/Level4.tsx:113:            <span key={i} className="text-xl sm:text-3xl md:text-5xl">{emoji}</span>
+src/components/levels/Level4.tsx:123:              key={i} 
+src/components/levels/Level4.tsx:186:                <React.Fragment key={idx}>
+src/components/levels/Level7.tsx:99:           key={i}
+src/components/levels/Level7.tsx:218:                key={`${idx}-${option}`}
+src/components/levels/geometry/GeometryLevel2.tsx:269:                    key={balloon.id}
+src/components/levels/geometry/GeometryLevel3.tsx:256:                    key={block.id}
+src/components/levels/geometry/GeometryLevel3.tsx:305:                    key={stackedBlock.id}
+src/components/levels/geometry/GeometryLevel4.tsx:316:                  key={item.id}
+src/components/levels/geometry/GeometryLevel5.tsx:330:              <div key={i} className="w-[1.5px] h-full bg-amber-900/10 shrink-0" />
+src/components/levels/geometry/GeometryLevel5.tsx:364:                    key={wagon.id}
+src/components/levels/geometry/GeometryLevel5.tsx:410:                            key="toy"
+src/components/levels/geometry/GeometryLevel5.tsx:424:                            key="placeholder"
+src/components/levels/geometry/GeometryLevel5.tsx:502:                  key={toy.id}
+src/components/levels/geometry/GeometryLevel1.tsx:262:                    key={toy.id}
+src/components/levels/geometry/GeometryLevel1.tsx:351:                  key={box.shape}
+src/components/levels/toy_sorting/ToySortingLevel5.tsx:229:                      key={cargo.id}
+src/components/levels/toy_sorting/ToySortingLevel5.tsx:337:                    key={wagon.id}
+src/components/levels/toy_sorting/ToySortingLevel5.tsx:395:                  <Star key={i} className="w-8 h-8 fill-yellow-400 text-yellow-400 drop-shadow-md" />
+src/components/levels/toy_sorting/ToySortingLevel3.tsx:352:                  key={item.id}
+src/components/levels/toy_sorting/ToySortingLevel3.tsx:481:                <div key={`hud-target-${item.id}`} className="flex flex-col items-center">
+src/components/levels/toy_sorting/ToySortingLevel3.tsx:531:                  <Star key={i} className="w-8 h-8 fill-yellow-400 text-yellow-400 drop-shadow-md animate-pulse" />
+src/components/levels/toy_sorting/ToySortingLevel2.tsx:325:                      key={`cleaned-${item.id}`} 
+src/components/levels/toy_sorting/ToySortingLevel2.tsx:335:                    key={`floor-${item.id}`}
+src/components/levels/toy_sorting/ToySortingLevel2.tsx:444:                      key={`tidied-chest-${item.id}`}
+src/components/levels/toy_sorting/ToySortingLevel2.tsx:493:                  <Star key={i} className="w-8 h-8 fill-yellow-400 text-yellow-400 drop-shadow-md animate-pulse" />
+src/components/levels/toy_sorting/ToySortingLevel1.tsx:288:                  key={activeObject.id}
+src/components/levels/toy_sorting/ToySortingLevel1.tsx:381:                key={shelf.id}
+src/components/levels/toy_sorting/ToySortingLevel1.tsx:431:                          key={`shelved-${shelf.id}-${itemIdx}`}
+src/components/levels/toy_sorting/ToySortingLevel1.tsx:482:                  <Star key={i} className="w-8 h-8 fill-yellow-400 text-yellow-400 drop-shadow-md" />
+src/components/levels/toy_sorting/ToySortingLevel4.tsx:537:                  key={comp.id}
+src/components/levels/toy_sorting/ToySortingLevel4.tsx:592:                            <Star key={i} className="w-3.5 h-3.5 text-yellow-500 fill-yellow-400 animate-pulse" />
+src/components/levels/toy_sorting/ToySortingLevel4.tsx:607:                          key={`${comp.id}-${bottle.id}-${bottleIdx}`}
+src/components/levels/toy_sorting/ToySortingLevel4.tsx:647:                        key={`dashed-${comp.id}-${i}`}
+src/components/levels/toy_sorting/ToySortingLevel4.tsx:690:                <div key={`hud-bottom-${comp.id}`} className="flex flex-col items-center">
+src/components/levels/toy_sorting/ToySortingLevel4.tsx:734:                  <Star key={i} className="w-8 h-8 fill-yellow-400 text-yellow-400 drop-shadow-md animate-pulse" />
+src/components/levels/big_little/BigLittleLevel2.tsx:194:            key={roundIdx}
+src/components/levels/big_little/BigLittleLevel2.tsx:222:                    key={cup.id}
+src/components/levels/big_little/BigLittleLevel1.tsx:309:            key={roundIdx}
+src/components/levels/big_little/BigLittleLevel1.tsx:340:                    key={item.id}
+src/components/levels/big_little/BigLittleLevel1.tsx:386:                          key="confused"
+src/components/levels/big_little/BigLittleLevel5.tsx:248:              if (roundIdx === 2 && r.id === 'car') return <div key={r.id} className="w-0" />;
+src/components/levels/big_little/BigLittleLevel5.tsx:252:                  key={r.id}
+src/components/levels/big_little/BigLittleLevel3.tsx:196:                    key={`l-${i}`}
+src/components/levels/big_little/BigLittleLevel3.tsx:231:                    key={`r-${i}`}
+src/components/levels/big_little/BigLittleLevel4.tsx:208:                  <div key={item.id} className="w-24 h-24" />
+src/components/levels/big_little/BigLittleLevel4.tsx:214:                  key={item.id}
+src/components/levels/pattern_play/PatternPlayLevel3.tsx:311:                    key={`disco-node-${tIdx}`}
+src/components/levels/pattern_play/PatternPlayLevel3.tsx:328:                    key="dance-waiting"
+src/components/levels/pattern_play/PatternPlayLevel3.tsx:405:                  key={`floor-step-${tile.id}`}
+src/components/levels/pattern_play/PatternPlayLevel3.tsx:467:                  <Star key={i} className="w-8 h-8 fill-yellow-405 text-yellow-405 drop-shadow-md animate-pulse" />
+src/components/levels/pattern_play/PatternPlayLevel2.tsx:352:                    key={`seq-node-${bIdx}`}
+src/components/levels/pattern_play/PatternPlayLevel2.tsx:373:                    key="waiting-node"
+src/components/levels/pattern_play/PatternPlayLevel2.tsx:453:                  key={`inst-${beat.id}`}
+src/components/levels/pattern_play/PatternPlayLevel2.tsx:510:                  <Star key={i} className="w-8 h-8 fill-yellow-400 text-yellow-400 drop-shadow-md animate-pulse" />
+src/components/levels/pattern_play/PatternPlayLevel4.tsx:232:          key={`back-bub-${i}`}
+src/components/levels/pattern_play/PatternPlayLevel4.tsx:314:                  key={`ref-bub-${bIdx}`}
+src/components/levels/pattern_play/PatternPlayLevel4.tsx:337:                    key={drifter.id}
+src/components/levels/pattern_play/PatternPlayLevel4.tsx:435:                  <Star key={i} className="w-8 h-8 fill-yellow-405 text-yellow-405 drop-shadow-md animate-pulse" />
+src/components/levels/pattern_play/PatternPlayLevel1.tsx:313:                <React.Fragment key={`coupled-${index}`}>
+src/components/levels/pattern_play/PatternPlayLevel1.tsx:388:                      key={`opt-wagon-${opt.id}`}
+src/components/levels/pattern_play/PatternPlayLevel1.tsx:476:                  <Star key={i} className="w-8 h-8 fill-yellow-400 text-yellow-400 drop-shadow-md animate-pulse" />
+src/components/levels/pattern_play/PatternPlayLevel5.tsx:302:                    key={`routine-spot-${stageIdx}`}
+src/components/levels/pattern_play/PatternPlayLevel5.tsx:314:                            key={`selected-${placedCard.id}`}
+src/components/levels/pattern_play/PatternPlayLevel5.tsx:366:                  key={`sc-choice-${card.id}`}
+src/components/levels/pattern_play/PatternPlayLevel5.tsx:420:                  <Star key={i} className="w-8 h-8 fill-yellow-400 text-yellow-400 drop-shadow-md animate-pulse" />
+src/components/levels/Level5.tsx:41:           key={i}
+src/components/levels/Level5.tsx:65:         key={i}
+src/components/levels/Level5.tsx:103:          key={i}
+src/components/levels/Level5.tsx:310:                 <div key={i} className="w-3 h-10 bg-orange-700/40 rounded-sm border-x border-orange-800/20" />
+src/components/levels/Level5.tsx:335:                    key={`${i}-${opt}`}
+src/components/levels/Level5.tsx:449:                     key={i}
+src/components/levels/Level5.tsx:477:                      key={`${i}-${opt}`}
+src/components/levels/Level5.tsx:499:                       key={`${i}-${opt}`}
+src/components/levels/Level5.tsx:547:                <div key={i} className="w-32 h-32 md:w-56 md:h-56 bg-brand-blue rounded-3xl flex items-center justify-center text-4xl md:text-7xl font-display font-black text-white/50 shadow-xl border-4 border-white/20">
+src/components/levels/Level1.tsx:180:                  key={item.id}
+src/components/levels/Level1.tsx:213:                        key={i} 
+src/components/levels/Level1.tsx:256:                    key={`${idx}-${opt}`}
+src/components/levels/Level6.tsx:97:              key={i}
+src/components/levels/Level6.tsx:161:                        key={i} 
+src/components/levels/Level6.tsx:182:                        key={i} 
+src/components/levels/Level6.tsx:200:                key={`${idx}-${option}`}
+src/components/levels/Level3.tsx:154:            <div key={i} className="relative flex flex-col items-center flex-1 min-w-0 h-full justify-center">
+src/components/levels/Level3.tsx:221:                key={`${round}-${opt}`}
+src/components/levels/Level2.tsx:154:                  key={b.id}
+src/components/levels/Level2.tsx:207:                      key={i} 
+src/components/levels/Level8.tsx:114:               key={i} 
+src/components/levels/Level8.tsx:172:                key={idx}
+src/components/levels/Level8.tsx:196:                key={idx}
+src/components/TalkWithMascot.tsx:869:              key={star.id}
+src/components/TalkWithMascot.tsx:908:                    key={cat}
+src/components/TalkWithMascot.tsx:1033:                        key={ex.id}
+src/components/TalkWithMascot.tsx:1148:                          key={item.id}
+src/components/TalkWithMascot.tsx:1204:                          key={`l-${i}`}
+src/components/TalkWithMascot.tsx:1215:                          key={`r-${i}`}
+src/components/TalkWithMascot.tsx:1341:                                  key={idx}
+src/components/hindi/HindiGameContainer.tsx:562:          key={sp.id} 
+src/components/hindi/HindiGameContainer.tsx:602:              key="intro"
+src/components/hindi/HindiGameContainer.tsx:636:              key="playing"
+src/components/hindi/HindiGameContainer.tsx:697:                                  key={i}
+src/components/hindi/HindiGameContainer.tsx:728:                          key={i}
+src/components/hindi/HindiGameContainer.tsx:757:                            key={b.id}
+src/components/hindi/HindiGameContainer.tsx:785:                            key={i}
+src/components/hindi/HindiGameContainer.tsx:810:                            key={target.id}
+src/components/hindi/HindiGameContainer.tsx:860:                                key={item.id}
+src/components/hindi/HindiGameContainer.tsx:909:                                key={idx}
+src/components/hindi/HindiGameContainer.tsx:953:                                    key={card.id}
+src/components/hindi/HindiGameContainer.tsx:990:                            key={storyPage}
+src/components/hindi/HindiGameContainer.tsx:1098:                            key={pt.id}
+src/components/hindi/HindiGameContainer.tsx:1143:                            key={slot.id}
+src/components/hindi/HindiGameContainer.tsx:1185:                                key={st.id}
+src/components/hindi/HindiGameContainer.tsx:1214:              key="celebration"
+src/components/hindi/HindiGameContainer.tsx:1237:                    key={idx}
+src/components/adventures/StoryAdventure.tsx:209:          key={currentStepId}
+src/components/adventures/StoryAdventure.tsx:274:                key={i}
+src/components/adventures/MagicMemoryForest.tsx:196:                key={card.uniqueId}
+src/components/adventures/MagicMemoryForest.tsx:210:                      key="face"
+src/components/adventures/MagicMemoryForest.tsx:225:                      key="back"
+src/components/adventures/MagicMemoryForest.tsx:246:            key={mascotBubble}
+src/components/adventures/SpotDifference.tsx:176:              key={themeName}
+src/components/adventures/SpotDifference.tsx:226:              <span key={idx} className="absolute opacity-15" style={{ left: `${dec.x}%`, top: `${dec.y}%`, transform: `scale(${dec.scale})` }}>
+src/components/adventures/SpotDifference.tsx:234:                key={item.id} 
+src/components/adventures/SpotDifference.tsx:264:              <span key={idx} className="absolute opacity-15" style={{ left: `${dec.x}%`, top: `${dec.y}%`, transform: `scale(${dec.scale})` }}>
+src/components/adventures/SpotDifference.tsx:272:                key={item.id} 
+src/components/adventures/SpotDifference.tsx:294:            key={mascotBubble}
+src/components/adventures/MiniCityPlanning.tsx:156:                key={i}
+src/components/adventures/MiniCityPlanning.tsx:182:                key={idx}
+src/components/adventures/MiniCityPlanning.tsx:197:                      key="present"
+src/components/adventures/MiniCityPlanning.tsx:229:                key={asset.id}
+src/components/adventures/MiniCityPlanning.tsx:255:            key={mascotBubble}
+src/components/adventures/RhymeRescue.tsx:253:                key={idx} 
+src/components/adventures/RhymeRescue.tsx:293:              key={i}
+src/components/adventures/RhymeRescue.tsx:315:            key={mascotBubble}
+src/components/adventures/RhymeRescue.tsx:332:              key={opt.word}
+src/components/adventures/TalkingCards.tsx:130:            key={tab}
+src/components/adventures/TalkingCards.tsx:157:            key={mascotBubble}
+src/components/adventures/TalkingCards.tsx:176:                key={card.id}
+src/components/adventures/HideSeekWorld.tsx:193:              key={themeKey}
+src/components/adventures/HideSeekWorld.tsx:213:              key={it.id}
+src/components/adventures/HideSeekWorld.tsx:233:            key={idx}
+src/components/adventures/HideSeekWorld.tsx:249:            key={it.id}
+src/components/adventures/HideSeekWorld.tsx:283:            key={mascotBubble}
+src/components/AmbientBackground.tsx:29:          key={`cloud-${cloud.id}`}
+src/components/AmbientBackground.tsx:51:          key={`star-${star.id}`}
+src/components/LegalCenter.tsx:267:                    key={key}
+src/components/LegalCenter.tsx:299:                    <p key={index} className="pl-4 border-l-2 border-purple-100/80">
+src/components/LegalCenter.tsx:410:                              key={m}
+src/components/Mascot.tsx:179:        key={currentAnim}
+src/components/Mascot.tsx:263:                      key={idx}
+src/components/english/EnglishGameContainer.tsx:589:          key={sp.id} 
+src/components/english/EnglishGameContainer.tsx:629:              key="intro"
+src/components/english/EnglishGameContainer.tsx:663:              key="playing"
+src/components/english/EnglishGameContainer.tsx:734:                                  key={i}
+src/components/english/EnglishGameContainer.tsx:766:                          key={i}
+src/components/english/EnglishGameContainer.tsx:796:                            key={b.id}
+src/components/english/EnglishGameContainer.tsx:834:                            key={i}
+src/components/english/EnglishGameContainer.tsx:861:                            key={target.id}
+src/components/english/EnglishGameContainer.tsx:916:                                key={item.id}
+src/components/english/EnglishGameContainer.tsx:968:                                key={idx}
+src/components/english/EnglishGameContainer.tsx:1013:                                    key={card.id}
+src/components/english/EnglishGameContainer.tsx:1050:                            key={storyPage}
+src/components/english/EnglishGameContainer.tsx:1154:                            key={point.id}
+src/components/english/EnglishGameContainer.tsx:1212:                            key={slot.id}
+src/components/english/EnglishGameContainer.tsx:1243:                                key={st.id}
+src/components/english/EnglishGameContainer.tsx:1281:              key="celebration"
+src/components/english/EnglishGameContainer.tsx:1305:                    key={i}
+src/components/Home.tsx:691:                    key={diff}
+src/components/Home.tsx:805:                key={messageIndex}
+src/components/Home.tsx:922:                      key={mod.id}
+src/components/Home.tsx:949:                              key={`star-adv-${mod.id}-${i}`}
+src/components/Home.tsx:1534:                    key={`eng-sub-${sub.id}`}
+src/components/Home.tsx:1554:                              key={`star-eng-${sub.id}-${i}`}
+src/components/Home.tsx:1617:                                  key={k}
+src/components/Home.tsx:1725:                    key={`hin-sub-${sub.id}`}
+src/components/Home.tsx:1745:                              key={`star-hin-${sub.id}-${i}`}
+src/components/Home.tsx:1808:                                  key={k}
+src/components/Home.tsx:1917:                    key={`adv-sub-${sub.id}`}
+src/components/Home.tsx:1937:                              key={`star-advsub-${sub.id}-${i}`}
+src/components/Home.tsx:2000:                                  key={k}
+src/components/Home.tsx:2075:                      key={hoveredDifficulty || difficulty}
+src/components/Home.tsx:2391:                      key={level.id}
+src/components/Home.tsx:2474:                                <span key={`skill-${level.id}-${sIdx}`} className="text-[8px] font-bold bg-white px-2 py-0.5 rounded-full text-slate-500 border border-slate-100 uppercase tracking-wide">
+src/components/Home.tsx:2490:                                  key={`level-star-${level.id}-${starIdx}`} 
+src/components/Home.tsx:2566:                      key="rolling"
+src/components/Home.tsx:2578:                      key="finished"
+src/components/Leaderboard.tsx:116:                   key={`score-${score.id || index}-${index}`}
+src/components/Leaderboard.tsx:142:                              {[...Array(score.stars)].map((_, i) => <Star key={i} className="w-3 h-3 fill-current" />)}
+src/components/DailyGoalTracker.tsx:153:            key={p.id}
+src/components/DailyGoalTracker.tsx:222:                  key={cnt}
+src/components/advanced/AdvancedGameContainer.tsx:212:            key={sp.id}
+src/components/advanced/AdvancedGameContainer.tsx:322:                  <span key={sIdx} className="bg-slate-50 border border-slate-100/80 rounded-full px-3 py-1 text-[10px] font-black uppercase text-slate-500 text-center">
+src/components/advanced/AdvancedGameContainer.tsx:338:                  key={sub.id}
+src/components/advanced/AdvancedGameContainer.tsx:462:                      key={gi} 
+src/components/advanced/AdvancedGameContainer.tsx:507:                        <button key={opt} onClick={() => { playSound('CLICK'); setCreatureOutfit(prev => ({ ...prev, wings: opt })); addSparkle(180, 200, '#fb7185'); }} className={`p-2 rounded-xl text-[10px] font-bold ${creatureOutfit.wings === opt ? 'bg-rose-500 text-white font-extrabold shadow-md' : 'bg-slate-100 text-slate-600'}`}>{opt}</button>
+src/components/advanced/AdvancedGameContainer.tsx:516:                        <button key={opt} onClick={() => { playSound('CLICK'); setCreatureOutfit(prev => ({ ...prev, horn: opt })); addSparkle(200, 200, '#fbbf24'); }} className={`p-2 rounded-xl text-[10px] font-bold ${creatureOutfit.horn === opt ? 'bg-amber-500 text-white font-extrabold shadow-md' : 'bg-slate-100 text-slate-600'}`}>{opt}</button>
+src/components/advanced/AdvancedGameContainer.tsx:525:                        <button key={opt} onClick={() => { playSound('CLICK'); setCreatureOutfit(prev => ({ ...prev, tail: opt })); addSparkle(220, 200, '#a855f7'); }} className={`p-2 rounded-xl text-[10px] font-bold ${creatureOutfit.tail === opt ? 'bg-purple-500 text-white font-extrabold shadow-md' : 'bg-slate-100 text-slate-600'}`}>{opt}</button>
+src/components/advanced/AdvancedGameContainer.tsx:592:                        <span key={i} className="text-3xl filter drop-shadow">🥞</span>
+src/components/advanced/AdvancedGameContainer.tsx:613:                          key={idx}
+src/components/advanced/AdvancedGameContainer.tsx:663:                      key={pl.id} 
+src/components/advanced/AdvancedGameContainer.tsx:775:                    <div key={i} className="absolute text-white animate-pulse opacity-40 text-xs" style={{ left: `${Math.sin(i)*40+50}%`, top: `${Math.cos(i)*40+50}%` }}>⭐️</div>
+src/components/advanced/AdvancedGameContainer.tsx:852:                        key={sp.id}
+src/components/advanced/AdvancedGameContainer.tsx:983:                        key={idx} 
+src/components/advanced/AdvancedGameContainer.tsx:1007:                      key={garnish}
+src/components/advanced/AdvancedGameContainer.tsx:1132:                      <motion.div key={i} initial={{ scale: 0.1 }} animate={{ scale: 1 }} className="h-12 w-12 bg-white rounded-full border border-sky-305 flex items-center justify-center text-xl shadow-md cursor-pointer text-sky-850">
+src/components/advanced/AdvancedGameContainer.tsx:1149:                      key={idx}
+src/components/advanced/AdvancedGameContainer.tsx:1196:                        key={idx} 
+src/components/advanced/AdvancedGameContainer.tsx:1220:                      key={idx}
+src/components/advanced/AdvancedGameContainer.tsx:1267:                        key={bIdx}
+src/components/advanced/AdvancedGameContainer.tsx:1285:                      key={filt}
+src/components/advanced/AdvancedGameContainer.tsx:1331:                        key={idx}
+src/components/advanced/AdvancedGameContainer.tsx:1441:                    <div key={i} className="absolute text-white animate-pulse opacity-30 text-xs" style={{ left: `${Math.sin(i)*50+40}%`, top: `${Math.cos(i)*45+42}%` }}>✨</div>
+src/components/advanced/AdvancedGameContainer.tsx:1468:                        key={hCard}
+src/components/advanced/AdvancedGameContainer.tsx:1542:                  key={el}
+src/components/PreschoolCelebrations.tsx:94:            key={p.id}
+src/components/BadgeCollection.tsx:71:                      key={`${badge.id}-${i}`}
+src/components/BadgeCollection.tsx:89:                          <Star key={j} className="w-3 h-3 fill-brand-yellow text-brand-yellow" />
+src/components/MathIslandExpanded.tsx:802:                  key={mod.id}
+src/components/MathIslandExpanded.tsx:904:                key="slide0"
+src/components/MathIslandExpanded.tsx:930:                key="slide1"
+src/components/MathIslandExpanded.tsx:942:                          key={i}
+src/components/MathIslandExpanded.tsx:964:                          key={num}
+src/components/MathIslandExpanded.tsx:1056:                key="slide2"
+src/components/MathIslandExpanded.tsx:1129:                    key={item.id}
+src/components/MathIslandExpanded.tsx:1157:                    key={opt}
+src/components/MathIslandExpanded.tsx:1183:                      key={card.id}
+src/components/MathIslandExpanded.tsx:1206:                              <span key={i} className="text-[10px]">🍎</span>
+src/components/MathIslandExpanded.tsx:1237:                  <React.Fragment key={idx}>
+src/components/MathIslandExpanded.tsx:1263:                    key={opt}
+src/components/MathIslandExpanded.tsx:1300:                        <span key={i} className="animate-bounce" style={{ animationDelay: `${i * 0.1}s` }}>
+src/components/MathIslandExpanded.tsx:1323:                        <span key={i} className="animate-bounce" style={{ animationDelay: `${i * 0.1}s` }}>
+src/components/MathIslandExpanded.tsx:1357:                    key={item.id}
+src/components/MathIslandExpanded.tsx:1435:                      key={opt}
+src/components/MascotCustomizer.tsx:86:                  key="mascot"
+src/components/MascotCustomizer.tsx:94:                       key={m.id}
+src/components/MascotCustomizer.tsx:112:                  key="color"
+src/components/MascotCustomizer.tsx:120:                       key={c.id}
+src/components/MascotCustomizer.tsx:141:                  key="accessory"
+src/components/MascotCustomizer.tsx:161:                       key={a.id}
+src/components/TutorialOverlay.tsx:58:            key={currentStep}
+src/components/TutorialOverlay.tsx:75:              key={i} 
+src/components/PreschoolOnboardingModal.tsx:105:                        key={ageVal}
+src/components/PreschoolOnboardingModal.tsx:124:                        key={av.emoji}
+src/components/PreschoolOnboardingModal.tsx:146:                      key={pl.id}
+src/components/LevelMap.tsx:100:              <div key={d} className="relative group/diff flex justify-center">
+src/components/LevelMap.tsx:133:            key={difficulty}
+src/components/LevelMap.tsx:242:                key={level.id}
+src/components/LevelMap.tsx:282:                                  key={i}
+src/components/ProgressBar.tsx:39:                key={i}
+src/components/Summary.tsx:49:               key={i}
+src/components/Summary.tsx:87:               key={s}
+src/App.tsx:335:              key="loader"
+src/App.tsx:368:              key="landing"
+src/App.tsx:396:              key="student_dash"
+src/App.tsx:412:              key="parent_dash"
+src/App.tsx:428:              key="home"
+src/App.tsx:459:              key="playing"
