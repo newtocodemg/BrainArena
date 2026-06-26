@@ -819,10 +819,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           <div className="mt-12 flex flex-wrap justify-center gap-4">
             <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500 bg-slate-50 border border-slate-150 px-4 py-2 rounded-full">
-              <ShieldCheck className="w-4 h-4 text-green-500" /> Fully COPPA Compliant
+              <ShieldCheck className="w-4 h-4 text-green-500" /> Kid-Friendly Learning
             </div>
             <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500 bg-slate-50 border border-slate-150 px-4 py-2 rounded-full">
-              <ShieldCheck className="w-4 h-4 text-purple-500" /> Educator Verified Content
+              <Sparkles className="w-4 h-4 text-purple-500" /> Fun & Interactive Challenges
             </div>
           </div>
         </div>
@@ -954,7 +954,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           
           <div className="flex flex-col sm:flex-row justify-between items-center w-full gap-3 font-semibold text-slate-450 select-none pb-4 border-b border-purple-50/50">
             <span>
-              © {new Date().getFullYear()} BrainArena. All rights reserved. Registered trademark.
+              © {new Date().getFullYear()} BrainArena. All rights reserved.
             </span>
             <span className="flex items-center gap-1">
               Made with <span className="text-pink-500">❤️</span> for worldwide little learners

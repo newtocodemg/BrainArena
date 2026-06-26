@@ -534,7 +534,7 @@ export const LegalCenter: React.FC<LegalCenterProps> = ({ isOpen, onClose, initi
         {/* Global Footer in Modal */}
         <footer className="p-4 border-t border-purple-100 bg-slate-50 flex flex-wrap items-center justify-between gap-3 shrink-0 relative z-10 text-xs">
           <span className="text-slate-400 font-bold font-sans">
-            © 2026 BrainArena. All rights reserved.
+            © {new Date().getFullYear()} BrainArena. All rights reserved.
           </span>
           <button
             onClick={() => { playSound('CLICK'); onClose(); }}
