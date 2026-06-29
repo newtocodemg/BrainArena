@@ -35,12 +35,50 @@ import { AdvancedGameContainer } from './components/advanced/AdvancedGameContain
 import { useSound } from './components/SoundManager';
 import { useGameState } from './hooks/useGameState';
 import { TalkWithMascot } from './components/TalkWithMascot';
+import { ScratchProgrammingAcademy } from './components/ScratchProgrammingAcademy';
 import { SoundProvider } from './components/SoundManager';
 import { AmbientBackground } from './components/AmbientBackground';
 import { GameState } from './types';
 import { auth, submitScore } from './lib/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 import { celebrateLevelComplete } from './lib/confetti';
+import { Volume2, VolumeX } from 'lucide-react';
+
+function GlobalMuteToggle() {
+  const { isMuted, toggleMute, playSound } = useSound();
+
+  const handleToggle = () => {
+    toggleMute();
+    // Play a satisfying click chime when unmuting so the user gets instant audio feedback
+    if (isMuted) {
+      setTimeout(() => {
+        try {
+          playSound('CLICK');
+        } catch (err) {
+          console.warn('Click audio feedback failed:', err);
+        }
+      }, 50);
+    }
+  };
+
+  return (
+    <motion.button
+      id="global-mute-toggle"
+      onClick={handleToggle}
+      className="fixed top-4 right-16 md:top-5 md:right-20 z-[210] bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 shadow-md hover:shadow-lg border-2 border-purple-100 p-2.5 rounded-full transition-all flex items-center justify-center cursor-pointer group"
+      whileHover={{ scale: 1.1 }}
+      whileTap={{ scale: 0.95 }}
+      aria-label={isMuted ? "Unmute sounds" : "Mute sounds"}
+      title={isMuted ? "Unmute Sounds" : "Mute Sounds"}
+    >
+      {isMuted ? (
+        <VolumeX className="w-5 h-5 text-rose-500 animate-pulse" />
+      ) : (
+        <Volume2 className="w-5 h-5 text-purple-600 transition-transform group-hover:scale-110" />
+      )}
+    </motion.button>
+  );
+}
 
 export default function App() {
   const { profile, addReward, completeLevel, setDifficulty, checkDailyReward, claimDailyReward, markTutorialAsShown, updateCustomization, updateProfileFields } = useGameState();
@@ -83,6 +121,10 @@ export default function App() {
       if (window.location.pathname !== '/parent') {
         window.history.pushState({}, '', '/parent');
       }
+    } else if (view === 'EXPLORER') {
+      if (window.location.pathname !== '/explorer') {
+        window.history.pushState({}, '', '/explorer');
+      }
     }
   }, [view]);
 
@@ -96,6 +138,8 @@ export default function App() {
         setView('STUDENT_DASHBOARD');
       } else if (path === '/parent') {
         setView('PARENT_DASHBOARD');
+      } else if (path === '/explorer') {
+        setView('EXPLORER');
       } else {
         setView('LANDING');
       }
@@ -103,6 +147,18 @@ export default function App() {
     handlePopState();
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Handle cross-component custom change-view events (e.g., from landing promo card)
+  useEffect(() => {
+    const handleViewChange = (e: Event) => {
+      const customEvent = e as CustomEvent<GameState>;
+      if (customEvent.detail) {
+        setView(customEvent.detail);
+      }
+    };
+    window.addEventListener('change-view', handleViewChange as any);
+    return () => window.removeEventListener('change-view', handleViewChange as any);
   }, []);
 
   // Auth Listener
@@ -329,6 +385,7 @@ export default function App() {
   return (
     <SoundProvider>
       <main className="relative min-h-screen w-full font-sans bg-white selection:bg-brand-blue/20 overflow-x-hidden">
+        {view === 'PLAYING' && <GlobalMuteToggle />}
         <AnimatePresence>
           {isLoading && (
             <motion.div
@@ -437,6 +494,7 @@ export default function App() {
                 onStart={() => setView('HOME')} 
                 onViewDemo={() => setView('HOME')}
                 onOpenDemoRequest={() => setIsDemoModalOpen(true)}
+                onOpenExplorer={() => setView('EXPLORER')}
               />
             </motion.div>
           )}
@@ -515,6 +573,18 @@ export default function App() {
               className="relative z-20 w-full min-h-screen flex flex-col"
             >
               {currentLevelComponent()}
+            </motion.div>
+          )}
+
+          {view === 'EXPLORER' && (
+            <motion.div
+              key="explorer"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="relative z-10 w-full min-h-screen"
+            >
+              <ScratchProgrammingAcademy forceOpen={true} onBack={() => setView('LANDING')} />
             </motion.div>
           )}
         </AnimatePresence>

@@ -23,18 +23,18 @@ export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [isMuted, setIsMuted] = useState(() => {
     try {
       const saved = localStorage.getItem('sound_muted');
-      return saved ? JSON.parse(saved) : false;
+      return saved ? JSON.parse(saved) : true; // Default to true (muted by default)
     } catch {
-      return false;
+      return true;
     }
   });
 
   const [isMusicPlaying, setIsMusicPlaying] = useState(() => {
     try {
       const saved = localStorage.getItem('music_playing');
-      return saved ? JSON.parse(saved) : true;
+      return saved ? JSON.parse(saved) : false; // Default to false (muted/disabled by default)
     } catch {
-      return true;
+      return false;
     }
   });
 

@@ -735,6 +735,29 @@ export const Home: React.FC<HomeProps> = ({
               <span className="hidden sm:inline font-display font-black text-purple-600 text-xs uppercase font-sans">Settings</span>
             </motion.button>
 
+            {/* Quick Mute Toggle Button */}
+            <motion.button 
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => {
+                toggleMute();
+                if (isMuted) {
+                  setTimeout(() => {
+                    try { playSound('CLICK'); } catch (err) {}
+                  }, 50);
+                }
+              }}
+              className="flex items-center justify-center bg-purple-50 hover:bg-purple-100/60 p-2 sm:p-2.5 rounded-2xl border-2 border-purple-400/20 transition-all cursor-pointer bg-white"
+              title={isMuted ? "Unmute sounds" : "Mute sounds"}
+              aria-label={isMuted ? "Unmute sounds" : "Mute sounds"}
+            >
+              {isMuted ? (
+                <VolumeX className="w-5 h-5 text-rose-500 animate-pulse" />
+              ) : (
+                <Volume2 className="w-5 h-5 text-purple-600" />
+              )}
+            </motion.button>
+
             {/* Global Fullscreen Toggle Button */}
             <motion.button 
               whileHover={{ y: -2 }}

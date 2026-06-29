@@ -15,6 +15,7 @@ import {
   Music,
   Sparkles,
   Volume2,
+  VolumeX,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -328,7 +329,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
   onBack,
   onSelectLevel,
 }) => {
-  const { playSound } = useSound();
+  const { playSound, isMuted, toggleMute } = useSound();
   const [activeSkill, setActiveSkill] = useState<keyof SkillStats>('counting');
 
   const xpProgress = profile.xp % 100;
@@ -348,10 +349,30 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
           >
             <ArrowLeft className="w-6 h-6" />
           </button>
-          <h1 className="text-3xl md:text-5xl font-display font-black text-slate-900">
+          <h1 className="text-3xl md:text-5xl font-display font-black text-slate-900 text-center flex-1">
             MY ADVENTURE
           </h1>
-          <div className="w-14" /> {/* Spacer */}
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => {
+              toggleMute();
+              if (isMuted) {
+                setTimeout(() => {
+                  try { playSound("CLICK"); } catch (e) {}
+                }, 50);
+              }
+            }}
+            className="bg-white p-4 rounded-3xl shadow-sm border-2 border-slate-100 text-slate-500 hover:text-slate-700 cursor-pointer flex items-center justify-center"
+            title={isMuted ? "Unmute sounds" : "Mute sounds"}
+            aria-label={isMuted ? "Unmute sounds" : "Mute sounds"}
+          >
+            {isMuted ? (
+              <VolumeX className="w-6 h-6 text-rose-500 animate-pulse" />
+            ) : (
+              <Volume2 className="w-6 h-6 text-purple-600" />
+            )}
+          </motion.button>
         </div>
 
         {/* Hero Profile */}

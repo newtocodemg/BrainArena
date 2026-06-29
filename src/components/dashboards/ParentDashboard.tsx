@@ -204,7 +204,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ profile, onBac
                              onChange={(e) => setEditAge(Number(e.target.value))}
                              className="w-full bg-slate-50 border border-slate-200 outline-none rounded-xl p-2.5 text-xs font-bold text-slate-800"
                            >
-                             {[2,3,4,5,6].map(a => <option key={a} value={a}>{a} years</option>)}
+                             {[3,4,5,6,7,8].map(a => <option key={a} value={a}>{a} years</option>)}
                            </select>
                         </div>
                         <div>
@@ -226,7 +226,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ profile, onBac
                           onChange={(e) => setEditLevel(e.target.value as any)}
                           className="w-full bg-slate-50 border border-slate-200 outline-none rounded-xl p-2.5 text-xs font-bold text-slate-800"
                         >
-                          {['Nursery', 'LKG', 'UKG', 'Kindergarten', 'Homeschool Preschool'].map(lvl => (
+                          {['Play Group', 'Nursery', 'LKG', 'UKG', 'Class 1', 'Class 2'].map(lvl => (
                             <option key={lvl} value={lvl}>{lvl}</option>
                           ))}
                         </select>

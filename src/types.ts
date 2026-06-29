@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export type GameState = 'LANDING' | 'HOME' | 'MAP' | 'PLAYING' | 'SUMMARY' | 'STUDENT_DASHBOARD' | 'PARENT_DASHBOARD' | 'TEACHER_DASHBOARD' | 'ADMIN_PLATFORM';
+export type GameState = 'LANDING' | 'HOME' | 'MAP' | 'PLAYING' | 'SUMMARY' | 'STUDENT_DASHBOARD' | 'PARENT_DASHBOARD' | 'TEACHER_DASHBOARD' | 'ADMIN_PLATFORM' | 'EXPLORER';
 
 export interface LevelProgress {
   id: number;
@@ -66,7 +66,7 @@ export interface UserProfile {
   levelMasteryDates?: Record<number, number>;
   
   // Preschool Updates fields
-  learningLevel?: 'Nursery' | 'LKG' | 'UKG' | 'Kindergarten' | 'Homeschool Preschool';
+  learningLevel?: 'Nursery' | 'LKG' | 'UKG' | 'Kindergarten' | 'Homeschool Preschool' | string;
   childName?: string;
   childAge?: number;
   childAvatar?: string;

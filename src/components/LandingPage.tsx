@@ -30,12 +30,14 @@ interface LandingPageProps {
   onStart: () => void;
   onViewDemo: () => void;
   onOpenDemoRequest: () => void;
+  onOpenExplorer: () => void;
 }
 
 export const LandingPage: React.FC<LandingPageProps> = ({ 
   onStart, 
   onViewDemo, 
-  onOpenDemoRequest
+  onOpenDemoRequest,
+  onOpenExplorer
 }) => {
   const { playSound } = useSound();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -43,14 +45,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   const [legalInitialTab, setLegalInitialTab] = useState('privacy');
 
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<'home' | 'features' | 'about'>('home');
+  const [activeSection, setActiveSection] = useState<'home' | 'minis' | 'explorers' | 'about'>('home');
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
 
       // Section Spy logic
-      const sections = ['home', 'features', 'about'];
+      const sections = ['home', 'minis', 'explorers', 'about'];
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
         if (el) {
@@ -91,7 +93,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   };
 
   // Modern navigation item tab class
-  const getNavItemClass = (section: 'home' | 'features' | 'about') => {
+  const getNavItemClass = (section: 'home' | 'minis' | 'explorers' | 'about') => {
     const base = "px-4 py-1.5 rounded-full font-sans font-extrabold text-[14px] sm:text-[15px] transition-all duration-300 relative cursor-pointer outline-none select-none";
     if (activeSection === section) {
       return `${base} text-purple-600 bg-purple-50 border border-purple-150 shadow-sm scale-102`;
@@ -138,7 +140,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </span>
           </motion.div>
 
-          {/* Center Navigation Links (Home, Features, About, Contact) */}
+          {/* Center Navigation Links (Home, Minis, Explorers, About, Contact) */}
           <div className="hidden lg:flex items-center gap-2 font-sans h-full">
             <button 
               onClick={() => {
@@ -150,10 +152,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               Home
             </button>
             <button 
-              onClick={() => scrollToSection('features')} 
-              className={getNavItemClass('features')}
+              onClick={() => scrollToSection('minis')} 
+              className={getNavItemClass('minis')}
             >
-              Features
+              Minis
+            </button>
+            <button 
+              onClick={() => { playSound('CLICK'); onOpenExplorer(); }} 
+              className={getNavItemClass('explorers')}
+            >
+              Explorers
             </button>
             <button 
               onClick={() => scrollToSection('about')} 
@@ -246,10 +254,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   🏠 Home
                 </button>
                 <button 
-                  onClick={() => scrollToSection('features')} 
+                  onClick={() => scrollToSection('minis')} 
                   className="py-3 px-4 rounded-xl hover:bg-purple-50 text-left font-bold"
                 >
-                  🚀 Features
+                  🚀 Minis
+                </button>
+                <button 
+                  onClick={() => { setMobileMenuOpen(false); playSound('CLICK'); onOpenExplorer(); }} 
+                  className="py-3 px-4 rounded-xl hover:bg-purple-50 text-left font-bold"
+                >
+                  🧭 Explorers
                 </button>
                 <button 
                   onClick={() => scrollToSection('about')} 
@@ -321,7 +335,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </button>
 
               <button 
-                onClick={() => scrollToSection('features')}
+                onClick={() => scrollToSection('minis')}
                 className="flex items-center justify-center gap-2 border-2 border-slate-200 hover:border-purple-300 hover:bg-purple-50/30 text-slate-700 hover:text-purple-700 px-9 py-4 rounded-full font-display font-bold text-base shadow-sm hover:scale-104 active:scale-[0.97] transition-all duration-300 cursor-pointer select-none"
               >
                 💡 Learn More
@@ -675,9 +689,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* --- FEATURES SECTION --- */}
+      {/* --- FEATURES SECTION (MINIS) --- */}
       <motion.section 
-        id="features" 
+        id="minis" 
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
@@ -692,11 +706,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           
           <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
             <span className="text-xs font-black text-purple-600 uppercase tracking-widest bg-purple-50 border border-purple-100 px-4 py-1.5 rounded-full select-none">
-              Explore Our Features
+              Program Details
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-[44px] font-display font-black text-[#1e1b4b] tracking-tight leading-none mt-5 mb-4">
-              Premium Educational Activities
+            <h2 id="minis-title" className="text-3xl sm:text-4xl md:text-[44px] font-display font-black text-[#1e1b4b] tracking-tight leading-none mt-5 mb-4">
+              Minis
             </h2>
+            <p className="text-sm font-black text-[#7A4DFF] uppercase tracking-widest mb-3 select-none">
+              FOR AGES 3–4 • LEARN THROUGH PLAY, CREATIVITY & DISCOVERY
+            </p>
             <p className="text-base sm:text-lg text-slate-500 font-sans font-medium">
               Carefully designed game modules that keep children engaged while building critical real-world skills.
             </p>
@@ -791,7 +808,144 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           </div>
 
+        </div>
+      </motion.section>
 
+      {/* --- EXPLORERS SECTION --- */}
+      <motion.section 
+        id="explorers" 
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+        className="py-24 px-4 sm:px-8 md:px-12 relative overflow-hidden bg-slate-50/30 border-t border-purple-100/20"
+      >
+        {/* Subtle decorative elements matching the theme */}
+        <div className="absolute top-[20%] right-[-100px] w-[350px] h-[350px] bg-purple-100/10 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-[30%] left-[-100px] w-[350px] h-[350px] bg-indigo-100/15 rounded-full blur-[120px] pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto relative z-10">
+          
+          <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+            <span className="text-xs font-black text-purple-600 uppercase tracking-widest bg-purple-50 border border-purple-100 px-4 py-1.5 rounded-full select-none">
+              Program Details
+            </span>
+            <h2 id="explorers-title" className="text-3xl sm:text-4xl md:text-[44px] font-display font-black text-[#1e1b4b] tracking-tight leading-none mt-5 mb-4">
+              Explorers
+            </h2>
+            <p className="text-sm font-black text-[#7A4DFF] uppercase tracking-widest mb-3 select-none">
+              FOR CLASSES 1–2 • LEARN THROUGH PLAY, LOGIC & DISCOVERY
+            </p>
+            <p className="text-base sm:text-lg text-slate-500 font-sans font-medium">
+              The Explorer program helps children in Classes 1–2 strengthen logical reasoning, mathematics, vocabulary, interpersonal skills, and general knowledge through fun, interactive, game-based learning.
+            </p>
+          </div>
+
+          {/* Explorers Learning Modules Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            
+            {/* Logical Reasoning */}
+            <motion.div 
+              whileHover={{ y: -8, scale: 1.02 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+              className="bg-gradient-to-br from-blue-50/40 via-white to-blue-50/10 border border-blue-100/70 rounded-[32px] p-8 shadow-[0_15px_35px_rgba(59,130,246,0.02)] hover:shadow-[0_25px_50px_rgba(59,130,246,0.07)] transition-all flex flex-col justify-between h-[340px] relative group overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-24 h-24 bg-blue-100/20 rounded-bl-full transition-all group-hover:scale-110 pointer-events-none" />
+              <div>
+                <div className="inline-flex w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-500 text-white rounded-2xl items-center justify-center text-3xl shadow-md mb-6">
+                  🧩
+                </div>
+                <h3 className="text-2xl font-display font-black text-[#1e1b4b] mb-4 text-left">Logical Reasoning</h3>
+                <p className="text-sm text-slate-500 font-sans font-medium leading-relaxed text-left">
+                  Strengthen critical thinking through engaging puzzles, patterns, and problem-solving adventures.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Quantitative Skills */}
+            <motion.div 
+              whileHover={{ y: -8, scale: 1.02 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+              className="bg-gradient-to-br from-pink-50/40 via-white to-pink-50/10 border border-pink-100/70 rounded-[32px] p-8 shadow-[0_15px_35px_rgba(244,63,94,0.02)] hover:shadow-[0_25px_50px_rgba(244,63,94,0.07)] transition-all flex flex-col justify-between h-[340px] relative group overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-24 h-24 bg-pink-100/20 rounded-bl-full transition-all group-hover:scale-110 pointer-events-none" />
+              <div>
+                <div className="inline-flex w-14 h-14 bg-gradient-to-br from-pink-500 to-rose-500 text-white rounded-2xl items-center justify-center text-3xl shadow-md mb-6">
+                  🔢
+                </div>
+                <h3 className="text-2xl font-display font-black text-[#1e1b4b] mb-4 text-left">Quantitative Skills</h3>
+                <p className="text-sm text-slate-500 font-sans font-medium leading-relaxed text-left">
+                  Build confidence in mathematics with fun number games and everyday calculations.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Vocabulary */}
+            <motion.div 
+              whileHover={{ y: -8, scale: 1.02 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+              className="bg-gradient-to-br from-emerald-50/40 via-white to-emerald-50/10 border border-emerald-100/70 rounded-[32px] p-8 shadow-[0_15px_35px_rgba(16,185,129,0.02)] hover:shadow-[0_25px_50px_rgba(16,185,129,0.07)] transition-all flex flex-col justify-between h-[340px] relative group overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-100/20 rounded-bl-full transition-all group-hover:scale-110 pointer-events-none" />
+              <div>
+                <div className="inline-flex w-14 h-14 bg-gradient-to-br from-emerald-500 to-teal-500 text-white rounded-2xl items-center justify-center text-3xl shadow-md mb-6">
+                  📚
+                </div>
+                <h3 className="text-2xl font-display font-black text-[#1e1b4b] mb-4 text-left">Vocabulary</h3>
+                <p className="text-sm text-slate-500 font-sans font-medium leading-relaxed text-left">
+                  Expand vocabulary, improve reading, and develop strong communication skills through interactive activities.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Interpersonal Skills */}
+            <motion.div 
+              whileHover={{ y: -8, scale: 1.02 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+              className="bg-gradient-to-br from-amber-50/40 via-white to-amber-50/10 border border-amber-100/70 rounded-[32px] p-8 shadow-[0_15px_35px_rgba(245,158,11,0.02)] hover:shadow-[0_25px_50px_rgba(245,158,11,0.07)] transition-all flex flex-col justify-between h-[340px] relative group overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-24 h-24 bg-amber-100/20 rounded-bl-full transition-all group-hover:scale-110 pointer-events-none" />
+              <div>
+                <div className="inline-flex w-14 h-14 bg-gradient-to-br from-amber-500 to-orange-500 text-white rounded-2xl items-center justify-center text-3xl shadow-md mb-6">
+                  🤝
+                </div>
+                <h3 className="text-2xl font-display font-black text-[#1e1b4b] mb-4 text-left">Interpersonal Skills</h3>
+                <p className="text-sm text-slate-500 font-sans font-medium leading-relaxed text-left">
+                  Develop teamwork, confidence, kindness, communication, and smart decision-making.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* General Knowledge */}
+            <motion.div 
+              whileHover={{ y: -8, scale: 1.02 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+              className="bg-gradient-to-br from-cyan-50/40 via-white to-cyan-50/10 border border-cyan-100/70 rounded-[32px] p-8 shadow-[0_15px_35px_rgba(6,182,212,0.02)] hover:shadow-[0_25px_50px_rgba(6,182,212,0.07)] transition-all flex flex-col justify-between h-[340px] relative group overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-24 h-24 bg-cyan-100/20 rounded-bl-full transition-all group-hover:scale-110 pointer-events-none" />
+              <div>
+                <div className="inline-flex w-14 h-14 bg-gradient-to-br from-cyan-500 to-teal-500 text-white rounded-2xl items-center justify-center text-3xl shadow-md mb-6">
+                  🌍
+                </div>
+                <h3 className="text-2xl font-display font-black text-[#1e1b4b] mb-4 text-left">General Knowledge</h3>
+                <p className="text-sm text-slate-500 font-sans font-medium leading-relaxed text-left">
+                  Discover science, nature, geography, and fascinating facts through exciting learning experiences.
+                </p>
+              </div>
+            </motion.div>
+
+          </div>
+
+          <div className="flex justify-center mt-12">
+            <motion.button 
+              whileHover={{ scale: 1.05, boxShadow: '0 12px 28px rgba(124,58,237,0.3)' }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => { playSound('LEVEL_UP'); onOpenExplorer(); }}
+              className="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-12 py-5 rounded-[24px] font-display font-black text-xl shadow-lg flex items-center gap-3 cursor-pointer transition-all duration-300 transform-gpu"
+            >
+              🚀 Enter Explorer
+            </motion.button>
+          </div>
 
         </div>
       </motion.section>
@@ -901,7 +1055,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <span className="text-xs font-bold uppercase text-slate-900 block mb-4 tracking-wider leading-none">Quick Links</span>
               <div className="flex flex-col gap-3 font-semibold text-xs text-slate-500">
                 <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-[#7c3aed] transition-colors">Home</a>
-                <a href="#features" onClick={(e) => { e.preventDefault(); scrollToSection('features'); }} className="hover:text-[#7c3aed] transition-colors">Features</a>
+                <a href="#minis" onClick={(e) => { e.preventDefault(); scrollToSection('minis'); }} className="hover:text-[#7c3aed] transition-colors">Minis</a>
+                <a href="#explorers" onClick={(e) => { e.preventDefault(); scrollToSection('explorers'); }} className="hover:text-[#7c3aed] transition-colors">Explorers</a>
                 <a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('about'); }} className="hover:text-[#7c3aed] transition-colors">About Us</a>
               </div>
             </div>
